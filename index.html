@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mini Game Hub</h1>
+    <nav>
+      <button type="button" class="nav-btn active" data-target="home-section">Home</button>
+      <button type="button" class="nav-btn" data-target="rps-section">Rock-Paper-Scissors</button>
+      <button type="button" class="nav-btn" data-target="guess-section">Guess the Number</button>
+      <button type="button" class="nav-btn" data-target="memory-section">Memory Match</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home-section" class="page-section active">
+      <div class="card">
+        <h2>Player Setup</h2>
+        <p>Enter your name and choose a game to start playing.</p>
+
+        <form id="player-form" novalidate>
+          <label for="player-name">Player Name:</label>
+          <input type="text" id="player-name" placeholder="Enter your name">
+
+          <label for="game-select">Choose a Game:</label>
+          <select id="game-select">
+            <option value="">-- Select a game --</option>
+            <option value="rps-section">Rock-Paper-Scissors</option>
+            <option value="guess-section">Guess the Number</option>
+            <option value="memory-section">Memory Match</option>
+          </select>
+
+          <button type="submit">Start Playing</button>
+          <p id="form-error" class="error-text"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Scoreboard</h2>
+        <p>Current Player: <strong id="display-player">Guest</strong></p>
+        <ul id="score-list"></ul>
+        <button type="button" id="reset-scores" class="secondary-btn">Reset High Scores</button>
+      </div>
+    </section>
+
+    <!-- GAME 1: ROCK-PAPER-SCISSORS -->
+    <section id="rps-section" class="page-section">
+      <article class="card">
+        <h2>Rock-Paper-Scissors</h2>
+        <p>Player: <strong class="player-label">Guest</strong></p>
+        <p>Session Wins: <strong id="rps-current">0</strong> | High Score: <strong id="rps-high">0</strong></p>
+
+        <div class="button-group">
+          <button type="button" class="rps-btn" data-choice="Rock">Rock</button>
+          <button type="button" class="rps-btn" data-choice="Paper">Paper</button>
+          <button type="button" class="rps-btn" data-choice="Scissors">Scissors</button>
+        </div>
+
+        <p id="rps-result" class="result-box">Pick Rock, Paper, or Scissors to start!</p>
+      </article>
+    </section>
+
+    <!-- GAME 2: GUESS THE NUMBER -->
+    <section id="guess-section" class="page-section">
+      <article class="card">
+        <h2>Guess the Number (1 - 20)</h2>
+        <p>Player: <strong class="player-label">Guest</strong></p>
+        <p>Session Wins: <strong id="guess-current">0</strong> | High Score: <strong id="guess-high">0</strong></p>
+
+        <form id="guess-form" novalidate>
+          <label for="guess-input">Your Guess:</label>
+          <input type="number" id="guess-input" min="1" max="20" placeholder="1 - 20">
+          <button type="submit">Submit Guess</button>
+        </form>
+
+        <p id="guess-result" class="result-box">I'm thinking of a number between 1 and 20.</p>
+        <button type="button" id="new-number-btn" class="secondary-btn">New Secret Number</button>
+      </article>
+    </section>
+
+    <!-- GAME 3: MEMORY MATCH -->
+    <section id="memory-section" class="page-section">
+      <article class="card">
+        <h2>Memory Match</h2>
+        <p>Player: <strong class="player-label">Guest</strong></p>
+        <p>Session Wins: <strong id="memory-current">0</strong> | High Score: <strong id="memory-high">0</strong></p>
+
+        <div id="memory-board" class="memory-grid"></div>
+
+        <p id="memory-result" class="result-box">Click two cards to find matching pairs!</p>
+        <button type="button" id="reset-memory-btn" class="secondary-btn">Restart Board</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
